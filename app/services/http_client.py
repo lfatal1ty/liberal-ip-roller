@@ -45,12 +45,15 @@ class BaseServiceClient:
         **kwargs,
     ) -> httpx.Response:
         """Perform a request with retry handling for transient transport and 5xx failures."""
-        path = f"/{path.lstrip('/')}"
+        if path:
+            url = f"{self.base_url}/{path.lstrip('/')}"
+        else:
+            url = self.base_url
         last_error: Exception | None = None
 
         for attempt in range(max_retries):
             try:
-                response = await self.http_client.request(method, path, **kwargs)
+                response = await self.http_client.request(method, url, **kwargs)
 
                 if response.status_code >= 500 and attempt < max_retries - 1:
                     await asyncio.sleep(retry_delay * (attempt + 1))

@@ -141,7 +141,7 @@ class AppController:
                 provider=self.provider,
                 allowed_networks=svc.process.allowed_ranges,
                 target_count=getattr(svc.api, "target_match_count", 1),
-                max_concurrent=min(getattr(svc.api, "ip_limit", 2), getattr(svc.process, "max_concurrent", 2)),
+                max_concurrent=getattr(svc.api, "ip_limit", 2),
                 zone_id=getattr(svc.api, "zone_id", ""),
                 min_delay=svc.process.min_delay,
                 max_delay=svc.process.max_delay,
